@@ -8,6 +8,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "assets"
+LOGOS = json.loads((ROOT / "tools" / "logos.json").read_text())  # 20x20 pixel versions, trademarks of their owners
 FONT = json.loads((ROOT / "tools" / "pixel_font.json").read_text())
 
 # Plain shapes for letters that misread at small sizes (B as G, Z as 2, 5 as S)
@@ -54,6 +55,7 @@ ICONS = {
     "mail": "........|########|##....##|#.#..#.#|#..##..#|#......#|########|........",
     "in": ".#......|........|.#.###..|.#.#..#.|.#.#..#.|.#.#..#.|.#.#..#.|........",
     "globe": "..####..|.#.##.#.|#..##..#|########|########|#..##..#|.#.##.#.|..####..",
+    "wrench": ".##..##.|.#....#.|.##..##.|..####..|...##...|...##...|...##...|...##...",
     "check": "........|......#.|.....##.|#...##..|##.##...|.###....|..#.....|........",
 }
 
@@ -469,6 +471,20 @@ def cert(P, name, lines, locked=False):
     s.save(name, gap=4)
 
 
+def tool(P, name, label, logo):
+    w = max(52, text_w(label) + 10)
+    s = Svg(w, 42, 2, label)
+    s.px(0, 0, w, 42, P["edge"])
+    s.px(2, 2, w - 4, 38, P["surface"])
+    for j, row in enumerate(LOGOS[logo]["rows"]):
+        for i, v in enumerate(row):
+            if v != ".":
+                s.px((w - 20) // 2 + i, 5 + j, 1, 1, LOGOS[logo]["colours"][v])
+    s.text(label, (w - text_w(label)) // 2, 29, P["txt"])
+    notch(s, 0, 0, w, 42)
+    s.save(name, gap=4)
+
+
 def button(P, name, icon, label, primary=False):
     w = text_w(label) + 32
     s = Svg(w, 22, 2, label)
@@ -515,6 +531,9 @@ def main():
         cert(P, f"cert-google-{t}.svg", ["Google IT Support", "Professional Certificate", "Coursera"])
         cert(P, f"cert-johnbryce-{t}.svg", ["Multi Cloud Infrastructure", "& AI Operations Expert", "John Bryce, 532 hours"])
         cert(P, f"cert-ccna-{t}.svg", ["Cisco CCNA 200-301", "Studying for the exam", "Planned for Q1 2027"], locked=True)
+        for label in ("Claude", "Codex", "Gemini", "Antigravity", "Terraform", "AWS", "Azure"):
+            tool(P, f"tool-{label.lower()}-{t}.svg", label, label.lower())
+        heading(P, f"heading-tools-{t}.svg", "wrench", "Tools I use")
         button(P, f"button-portfolio-{t}.svg", "globe", "Portfolio", primary=True)
         button(P, f"button-linkedin-{t}.svg", "in", "LinkedIn")
         button(P, f"button-email-{t}.svg", "mail", "Email")

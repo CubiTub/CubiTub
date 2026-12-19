@@ -1,0 +1,217 @@
+{
+ "claude": {
+  "colours": {
+   "a": "#D97757"
+  },
+  "rows": [
+   ".....aa....a........",
+   ".....aa....aa.......",
+   ".....aaa...a....a...",
+   "......aa...a...aa...",
+   "..aa..aaa.aa..aaa...",
+   "..aaa..aa.aa.aaa....",
+   "...aaaaaaaaaaaa.....",
+   ".....aaaaaaaaaa.....",
+   "......aaaaaaaa.aaaaa",
+   "aaaaa..aaaaaaaaaaa..",
+   ".aaaaaaaaaaaaaa.....",
+   ".......aaaaaaaaaaaaa",
+   ".....aaaaaaaaa...aaa",
+   "....aaa.aaaaaaa.....",
+   "..aaa..aa.a.aaaa....",
+   "......aa.aa.aa..a...",
+   ".....aa..aa..aa..a..",
+   ".....a...aa...aa....",
+   ".........a..........",
+   ".........a.........."
+  ]
+ },
+ "codex": {
+  "colours": {
+   "w": "#FFFFFF",
+   "c": "#AAA6FF",
+   "d": "#7D8CFF",
+   "e": "#5A66FF"
+  },
+  "rows": [
+   "......ccccc.........",
+   ".....cccccccccc.....",
+   "....ccccccccccccc...",
+   "....cccccccccccccc..",
+   "..cccccccccccccccc..",
+   ".cccccccccccccccccc.",
+   "ccccccccccccccccccc.",
+   "ccccwwccccccccccccc.",
+   "dddddwwdddddddddddd.",
+   "ddddddwwdddddddddddd",
+   "ddddddwwdddddddddddd",
+   ".ddddwwddddddddddddd",
+   ".dddwwdddwwwwwdddddd",
+   ".ddddddddwwwwwdddddd",
+   ".eeeeeeeeeeeeeeeeee.",
+   "..eeeeeeeeeeeeeeee..",
+   "..eeeeeeeeeeeeee....",
+   "...eeeeeeeeeeeee....",
+   ".....eeeeeeeeee.....",
+   ".........eeeee......"
+  ]
+ },
+ "gemini": {
+  "colours": {
+   "a": "#F44748",
+   "b": "#C45675",
+   "c": "#9167A5",
+   "d": "#5E77D5",
+   "e": "#CA8950",
+   "f": "#3385FD",
+   "g": "#F5B916",
+   "h": "#899577",
+   "i": "#459CAB",
+   "j": "#BAB62B",
+   "k": "#5CB654",
+   "l": "#1BAE7F"
+  },
+  "rows": [
+   "....................",
+   ".........aa.........",
+   ".........aa.........",
+   ".........aa.........",
+   "........aabb........",
+   ".......bbbccc.......",
+   "......bbcccddd......",
+   ".....ebccdddfff.....",
+   "....eeecdddfffff....",
+   ".gggeehddfffffffffff",
+   ".gggeehidfffffffffff",
+   "....jjhiffffffff....",
+   ".....jhiiffffff.....",
+   "......kkiiffff......",
+   ".......kliiff.......",
+   "........llii........",
+   ".........ll.........",
+   ".........ll.........",
+   ".........ll.........",
+   "...................."
+  ]
+ },
+ "antigravity": {
+  "colours": {
+   "a": "#F0B429",
+   "b": "#F36336",
+   "c": "#A5C14C",
+   "d": "#C98A5A",
+   "e": "#76BA71",
+   "f": "#579DA1",
+   "g": "#9770A3",
+   "h": "#3B91D6"
+  },
+  "rows": [
+   "....................",
+   "........aaab........",
+   ".......aaaabb.......",
+   "......ccaaabbb......",
+   "......ccccddbb......",
+   "......eeeedddb......",
+   ".....eeeffffddd.....",
+   ".....efffffffgd.....",
+   ".....fffhhhhfgg.....",
+   "....fffhhhhhhhgg....",
+   "....ffhhhhhhhhhh....",
+   "....hhhh....hhhh....",
+   "...hhhh......hhhh...",
+   "...hhh........hhh...",
+   "...hhh........hhh...",
+   "..hhh..........hhh..",
+   "..hh............hh..",
+   ".hh..............hh.",
+   "hh................hh",
+   "...................."
+  ]
+ },
+ "terraform": {
+  "colours": {
+   "a": "#844FBA",
+   "b": "#5F3A9E"
+  },
+  "rows": [
+   ".a..................",
+   ".aaa................",
+   ".aaaaa..............",
+   ".aaaaaa.............",
+   ".aaaaaaaa........bb.",
+   ".aaaaaaaaaa....bbbb.",
+   "..aaaaaaaaaa..bbbbb.",
+   "...aaaaaaaaaabbbbbb.",
+   ".....aaaaaaaabbbbbb.",
+   ".......aaaaaabbbbbb.",
+   "........aaaaabbbbb..",
+   ".......aa.aaabbb....",
+   ".......aaaa.ab......",
+   ".......aaaaa........",
+   ".......aaaaaa.......",
+   ".......aaaaaa.......",
+   ".......aaaaaa.......",
+   "........aaaaa.......",
+   "..........aaa.......",
+   "............a......."
+  ]
+ },
+ "aws": {
+  "colours": {
+   "a": "#FFFFFF",
+   "b": "#FF9900"
+  },
+  "rows": [
+   "....................",
+   "....................",
+   "....................",
+   ".aaa..a..a..a..aaaa.",
+   "....a.a..a..a.a.....",
+   ".aaaa.a..a..a..aaa..",
+   "a...a.a.aa.aa.....a.",
+   "a...a.aaa.aaa.....a.",
+   ".aaaa..a...a..aaaa..",
+   "....................",
+   "....................",
+   "................bbb.",
+   "bb...............bb.",
+   ".bbb...........bb.b.",
+   "...bbbb.....bbbb....",
+   ".....bbbbbbbbb......",
+   "....................",
+   "....................",
+   "....................",
+   "...................."
+  ]
+ },
+ "azure": {
+  "colours": {
+   "a": "#1A5FA8",
+   "b": "#3CCAF3",
+   "c": "#2079AB",
+   "d": "#2996E0"
+  },
+  "rows": [
+   "....................",
+   "......aabbbbbb......",
+   "......aabbbbbb......",
+   ".....aaabbbbbbb.....",
+   ".....aaaabbbbbb.....",
+   ".....aaaabbbbbb.....",
+   "....aaaaabbbbbbb....",
+   "....aaaaaabbbbbb....",
+   "....aaaaaabbbbbb....",
+   "...aaaaaaa.bbbbbb...",
+   "...aaaaaa..bbbbbb...",
+   "...aaaaaa..bbbbbb...",
+   "..aaaaaaa..bbbbbbb..",
+   "..aaaaccccccbbbbbb..",
+   "..aaaaacccccbbbbbb..",
+   ".aaaaaaacccccbbbbbb.",
+   ".aaaaaa..ccccbbbbbb.",
+   ".aaaaaa...ccccbbbbb.",
+   ".aaaaa.....cccbbbbb.",
+   "...................."
+  ]
+ }
+}
