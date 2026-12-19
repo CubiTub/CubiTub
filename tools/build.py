@@ -188,7 +188,7 @@ def text_w(s, pitch=1, size=1):
 # ---------------------------------------------------------------- banner
 
 def banner(P, name):
-    X, Y, W, H = 20, 92, 280, 136
+    X, Y, W, H = 22, 92, 276, 136  # 828px, GitHub's column is 831px on a 1280px screen
     css = (
         ".c{animation:blink 1s steps(1) infinite}.s{animation:tw 3s steps(4) infinite}"
         "@keyframes bar{from{transform:translateY(13px)}to{transform:translateY(-1px)}}"
@@ -366,10 +366,13 @@ def notch(s, x, y, w, h):
 
 # ---------------------------------------------------------------- cards
 
+CARD = 204  # 408px, so two cards fit side by side in GitHub's column
+
+
 def card(P, h, label, css=""):
-    s = Svg(208, h, 2, label, css=css)
-    s.px(0, 0, 208, h, P["edge"])
-    s.px(2, 2, 204, h - 4, P["surface"])
+    s = Svg(CARD, h, 2, label, css=css)
+    s.px(0, 0, CARD, h, P["edge"])
+    s.px(2, 2, CARD - 4, h - 4, P["surface"])
     return s
 
 
@@ -385,13 +388,13 @@ def fit(s, right, x, limit):
         raise SystemExit(f"text overflows its card: {s!r} ends at {right}, limit {limit}")
 
 
-def write(s, t, x, y, c, limit=202, **k):
+def write(s, t, x, y, c, limit=CARD - 5, **k):
     fit(t, s.text(t, x, y, c, **k), x, limit)
 
 
 def project(P, name, label, bar, title, lines, boxes, art, css=""):
     s = card(P, 92, label, css)
-    s.px(2, 2, 204, 13, P["edge"])
+    s.px(2, 2, CARD - 4, 13, P["edge"])
     s.px(6, 6, 4, 4, P["a2"])
     write(s, bar, 14, 5, P["dim"])
     write(s, title, 9, 21, P["shadow"], 160, pitch=2, size=3)
@@ -400,23 +403,23 @@ def project(P, name, label, bar, title, lines, boxes, art, css=""):
         write(s, t, 8, 42 + i * 10, P["dim"])
     art(s)
     for i, b in enumerate(boxes):
-        x = 8 + i * 49
-        s.px(x, 64, 45, 22, P["bg"])
+        x = 8 + i * 48
+        s.px(x, 64, 44, 22, P["bg"])
         b(s, x)
-    notch(s, 0, 0, 208, 92)
+    notch(s, 0, 0, CARD, 92)
     s.save(name, gap=4)
 
 
 def stat(P, v, l):
     def draw(s, x):
-        s.text(v, x + (46 - text_w(v)) // 2, 66, P["a1"])
-        s.text(l, x + (46 - text_w(l)) // 2, 76, P["txt"])
+        s.text(v, x + (45 - text_w(v)) // 2, 66, P["a1"])
+        s.text(l, x + (45 - text_w(l)) // 2, 76, P["txt"])
     return draw
 
 
 def ticket(P, i, l):
     def draw(s, x):
-        s.text(l, x + (46 - text_w(l)) // 2, 66, P["txt"])
+        s.text(l, x + (45 - text_w(l)) // 2, 66, P["txt"])
         s.px(x + 19, 76, 8, 8, P["edge"])
         s.group(f'class="k k{i}"', lambda: s.icon("check", x + 19, 76, P["ok"]))
     return draw
@@ -424,15 +427,15 @@ def ticket(P, i, l):
 
 def rack_art(P):
     def draw(s):
-        s.px(158, 19, 42, 37, P["bezel"])
+        s.px(154, 19, 42, 37, P["bezel"])
         for k in range(4):
             y = 21 + k * 8 + k // 2
-            s.px(160, y, 38, 7, P["shirtHi"])
+            s.px(156, y, 38, 7, P["shirtHi"])
             for v in range(7):
-                s.px(180 + v * 2, y + 2, 1, 3, P["bezel"])
+                s.px(176 + v * 2, y + 2, 1, 3, P["bezel"])
         for j, (cls, c) in enumerate((("l1", "ok"), ("l2", "a1"), ("l3", "a2"))):
             s.group(f'class="{cls}"', lambda: [
-                s.px(163 + (j + k) % 3 * 4, 23 + k * 8 + k // 2, 2, 2, P[c]) for k in range(4)])
+                s.px(159 + (j + k) % 3 * 4, 23 + k * 8 + k // 2, 2, 2, P[c]) for k in range(4)])
     return draw
 
 
@@ -446,10 +449,10 @@ TICKET_CSS = "".join(
 def skill(P, name, icon, title, lines):
     s = card(P, 52, f"{title}: {', '.join(lines)}")
     slot(s, P, 8, 8, icon, P["a1"])
-    write(s, title, 40, 8, P["a1"])
+    write(s, title, 37, 8, P["a1"])
     for i, t in enumerate(lines):
-        write(s, t, 40, 19 + i * 10, P["txt"])
-    notch(s, 0, 0, 208, 52)
+        write(s, t, 37, 19 + i * 10, P["txt"])
+    notch(s, 0, 0, CARD, 52)
     s.save(name, gap=4)
 
 
@@ -457,12 +460,12 @@ def cert(P, name, lines, locked=False):
     s = card(P, 42, " ".join(lines), ".c{animation:blink 1.4s steps(1) infinite}")
     slot(s, P, 8, 8, "lock" if locked else "trophy", P["dim"] if locked else P["a1"])
     for i, t in enumerate(lines):
-        write(s, t, 40, 7 + i * 10, P["dim"] if locked or i == 2 else P["txt"], 190)
+        write(s, t, 37, 7 + i * 10, P["dim"] if locked or i == 2 else P["txt"], 187)
     if locked:
-        s.group('class="c"', lambda: s.px(196, 8, 4, 4, P["a2"]))
+        s.group('class="c"', lambda: s.px(192, 8, 4, 4, P["a2"]))
     else:
-        s.icon("check", 193, 6, P["ok"])
-    notch(s, 0, 0, 208, 42)
+        s.icon("check", 189, 6, P["ok"])
+    notch(s, 0, 0, CARD, 42)
     s.save(name, gap=4)
 
 
@@ -499,7 +502,7 @@ def main():
                 "Ongoing practice, simulated", "Service Desk",
                 ["Regular practice on realistic", "simulated support tickets"],
                 [ticket(P, i, l) for i, l in enumerate(("VPN", "Printer", "M365", "Access"))],
-                lambda s: s.icon("headset", 168, 21, P["a1"], 4), TICKET_CSS)
+                lambda s: s.icon("headset", 164, 21, P["a1"], 4), TICKET_CSS)
         skill(P, f"skill-support-{t}.svg", "headset", "End-user support",
               ["Windows 10/11, printers, VPN", "PC hardware, remote support", "ping, tracert, nslookup"])
         skill(P, f"skill-identity-{t}.svg", "key", "Microsoft 365 & identity",

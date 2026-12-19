@@ -14,7 +14,7 @@ body = re.sub(r"<picture><source[^>]*><img ", "<img ", "\n".join(out)).replace("
 <title>GitHub profile preview</title><style>
 body{margin:0;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#fff;color:#1f2328}
 body.dark{background:#0d1117;color:#f0f6fc}nav{padding:12px;text-align:center}button{font:inherit;padding:6px 14px;margin:0 4px}
-main{box-sizing:border-box;max-width:896px;margin:0 auto 40px;padding:24px;border:1px solid #d1d9e0;border-radius:6px}
+main{box-sizing:border-box;max-width:881px;margin:0 auto 40px;padding:24px;border:1px solid #d1d9e0;border-radius:6px}
 .dark main{border-color:#3d444d}body.phone main{max-width:390px;padding:16px}img{max-width:100%;vertical-align:middle;box-sizing:content-box}
 p{margin:0 0 16px}h3{margin:24px 0 16px;font-size:20px;line-height:1.25}</style>
 <nav><button id="t">Light / dark</button><button id="w">Desktop / phone</button></nav><main>
