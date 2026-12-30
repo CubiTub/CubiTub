@@ -9,6 +9,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "assets"
 LOGOS = json.loads((ROOT / "tools" / "logos.json").read_text())  # 20x20 pixel versions, trademarks of their owners
+PROJECT_LOGOS = json.loads((ROOT / "tools" / "project_logos.json").read_text())  # 100x100, same as the site's cards
 FONT = json.loads((ROOT / "tools" / "pixel_font.json").read_text())
 
 # Plain shapes for letters that misread at small sizes (B as G, Z as 2, 5 as S)
@@ -18,7 +19,7 @@ for _c, _g in {
     "7": "#####|....#|...#.|...#.|..#..|..#..|..#..", "E": "#####|#....|#....|####.|#....|#....|#####",
     "T": "#####|..#..|..#..|..#..|..#..|..#..|..#..", "8": ".###.|#...#|#...#|.###.|#...#|#...#|.###.",
     "C": ".###.|#...#|#....|#....|#....|#...#|.###.", "&": ".##..|#..#.|#.#..|.#...|#.#.#|#..#.|.##.#",
-    "f": "..##|.#..|####|.#..|.#..|.#..|.#..", ",": "..|..|..|..|..|.#|.#|#.",
+    "\\": "#....|#....|.#...|..#..|...#.|....#|....#", "f": "..##|.#..|####|.#..|.#..|.#..|.#..", ",": "..|..|..|..|..|.#|.#|#.",
 }.items():
     _r = _g.split("|")
     FONT[_c] = _r + ["." * len(_r[0])] * (9 - len(_r))
@@ -56,6 +57,8 @@ ICONS = {
     "in": ".#......|........|.#.###..|.#.#..#.|.#.#..#.|.#.#..#.|.#.#..#.|........",
     "globe": "..####..|.#.##.#.|#..##..#|########|########|#..##..#|.#.##.#.|..####..",
     "wrench": ".##..##.|.#....#.|.##..##.|..####..|...##...|...##...|...##...|...##...",
+    "core": "...##...|.##..##.|#......#|#..##..#|#..##..#|#......#|.##..##.|...##...",
+    "pine": "...##...|..####..|...##...|.######.|..####..|########|...##...|...##...",
     "check": "........|......#.|.....##.|#...##..|##.##...|.###....|..#.....|........",
 }
 
@@ -394,55 +397,77 @@ def write(s, t, x, y, c, limit=CARD - 5, **k):
     fit(t, s.text(t, x, y, c, **k), x, limit)
 
 
-def project(P, name, label, bar, title, lines, boxes, art, css=""):
-    s = card(P, 92, label, css)
-    s.px(2, 2, CARD - 4, 13, P["edge"])
-    s.px(6, 6, 4, 4, P["a2"])
-    write(s, bar, 14, 5, P["dim"])
-    write(s, title, 9, 21, P["shadow"], 160, pitch=2, size=3)
-    write(s, title, 8, 20, P["txt"], 160, pitch=2, size=3)
+PROJECT_H = 106
+
+
+def project(P, name, label, key, colour, icon, kicker, title, lines, boxes, extra=None, css=""):
+    """A window like the project cards on the site: its own colour, title bar and logo."""
+    P = {**P, "a1": colour, "edge": mix(P["bg"], colour, .45), "surface": mix(P["surface"], colour, .07),
+         "bg": mix(P["bg"], colour, .05), "slot": mix(P["surface"], colour, .2)}
+    s = card(P, PROJECT_H, label, css)
+    s.px(0, 0, CARD, 15, colour)
+    s.icon(icon, 6, 4, P["bg"])
+    write(s, "C:\\PROJECTS\\" + key.upper(), 18, 4, P["bg"], 160)
+    for i in range(3):
+        x = 168 + i * 11
+        s.px(x, 3, 9, 9, P["surface"])
+        if i == 0:
+            s.px(x + 2, 8, 5, 1, P["dim"])
+        elif i == 1:
+            s.px(x + 2, 5, 5, 5, P["dim"])
+            s.px(x + 3, 7, 3, 2, P["surface"])
+        else:
+            for d in range(5):
+                s.px(x + 2 + d, 5 + d, 1, 1, P["dim"])
+                s.px(x + 6 - d, 5 + d, 1, 1, P["dim"])
+    write(s, kicker, 8, 20, colour, 146)
+    write(s, title, 9, 33, mix(P["bg"], colour, .4), 153, pitch=2, size=3)
+    write(s, title, 8, 32, P["txt"], 152, pitch=2, size=3)
     for i, t in enumerate(lines):
-        write(s, t, 8, 42 + i * 10, P["dim"])
-    art(s)
+        write(s, t, 8, 53 + i * 10, P["dim"], 150)
+
+    # the logo has twice the detail of the card, so it is drawn at half size
+    logo = PROJECT_LOGOS[key]
+    s.raw('<g transform="translate(151 22) scale(.5)">')
+    for y, row in enumerate(logo["rows"]):
+        for x, v in enumerate(row):
+            if v != ".":
+                s.px(x, y, 1, 1, logo["colours"][v])
+    if extra:
+        extra(s)
+    s.raw("</g>")
     for i, b in enumerate(boxes):
         x = 8 + i * 48
-        s.px(x, 64, 44, 22, P["bg"])
-        b(s, x)
-    notch(s, 0, 0, CARD, 92)
+        s.px(x, 78, 44, 22, P["bg"])
+        b(P, s, x)
+    notch(s, 0, 0, CARD, PROJECT_H)
     s.save(name, gap=4)
 
 
-def stat(P, v, l):
-    def draw(s, x):
-        s.text(v, x + (45 - text_w(v)) // 2, 66, P["a1"])
-        s.text(l, x + (45 - text_w(l)) // 2, 76, P["txt"])
+def stat(v, l):
+    def draw(P, s, x):
+        fit(l, x + (45 + text_w(l)) // 2, x, x + 45)
+        s.text(v, x + (45 - text_w(v)) // 2, 80, P["a1"])
+        s.text(l, x + (45 - text_w(l)) // 2, 90, P["txt"])
     return draw
 
 
-def ticket(P, i, l):
-    def draw(s, x):
-        s.text(l, x + (45 - text_w(l)) // 2, 66, P["txt"])
-        s.px(x + 19, 76, 8, 8, P["edge"])
-        s.group(f'class="k k{i}"', lambda: s.icon("check", x + 19, 76, P["ok"]))
+def ticket(i, l):
+    def draw(P, s, x):
+        s.text(l, x + (45 - text_w(l)) // 2, 80, P["txt"])
+        s.px(x + 19, 90, 8, 8, P["slot"])
+        s.group(f'class="k k{i}"', lambda: s.icon("check", x + 19, 90, P["ok"]))
     return draw
 
 
-def rack_art(P):
-    def draw(s):
-        s.px(154, 19, 42, 37, P["bezel"])
-        for k in range(4):
-            y = 21 + k * 8 + k // 2
-            s.px(156, y, 38, 7, P["shirtHi"])
-            for v in range(7):
-                s.px(176 + v * 2, y + 2, 1, 3, P["bezel"])
-        for j, (cls, c) in enumerate((("l1", "ok"), ("l2", "a1"), ("l3", "a2"))):
-            s.group(f'class="{cls}"', lambda: [
-                s.px(159 + (j + k) % 3 * 4, 23 + k * 8 + k // 2, 2, 2, P[c]) for k in range(4)])
-    return draw
+def core_lights(s):
+    """The six machines around the SmartCore light up one after another."""
+    for i in range(6):
+        x, y = round(50 + math.sin(i * math.pi / 3) * 36.5), round(47 - math.cos(i * math.pi / 3) * 36.5)
+        s.group(f'class="n" style="animation-delay:{i * .4 - 2.4:.1f}s"', lambda: s.px(x - 1, y - 1, 3, 3, "#7CFF9A"))
 
 
-LED_CSS = (".l1{animation:blink .9s steps(1) infinite}.l2{animation:blink 1.7s steps(1) infinite}"
-           ".l3{animation:blink 2.6s steps(1) infinite}")
+CORE_CSS = "@keyframes n{0%{opacity:1}17%,100%{opacity:0}}.n{opacity:0;animation:n 2.4s steps(1) infinite}"
 TICKET_CSS = "".join(
     f"@keyframes k{i}{{0%,{10 + i * 15}%{{opacity:0}}{11 + i * 15}%,96%{{opacity:1}}97%{{opacity:0}}}}"
     f".k{i}{{animation:k{i} 8s steps(1) infinite}}" for i in range(4))
@@ -516,15 +541,18 @@ def main():
     for P, t in ((DAY, "light"), (NIGHT, "dark")):
         banner(P, f"banner-{t}.svg")
         project(P, f"project-smartcore-{t}.svg", "SmartCore, a seven-VM Windows Server 2025 lab, graded 98 out of 100",
-                "John Bryce final project, 2026", "SmartCore",
+                "smartcore", "#FF8A3D", "core", "John Bryce project, 2026", "SmartCore",
                 ["7-VM Windows Server 2025", "lab, built in Hyper-V"],
-                [stat(P, "98/100", "grade"), stat(P, "160", "AD users"), stat(P, "26", "stages"), stat(P, "9", "fixes")],
-                rack_art(P), LED_CSS)
+                [stat("98/100", "grade"), stat("160", "AD users"), stat("26", "stages"), stat("9", "fixes")],
+                core_lights, CORE_CSS)
+        project(P, f"project-cedarlab-{t}.svg", "CedarLab, a personal Microsoft 365 and helpdesk lab for a fictional company",
+                "cedarlab", "#FFCB2E", "pine", "Personal project, 2026", "CedarLab",
+                ["M365 and helpdesk lab", "for a fictional company"],
+                [stat("8", "tickets"), stat("15", "staff"), stat("3", "VMs"), stat("25s", "offboard")])
         project(P, f"project-servicedesk-{t}.svg", "Service Desk simulation, regular practice on realistic simulated tickets",
-                "Ongoing practice, simulated", "Service Desk",
-                ["Regular practice on realistic", "simulated support tickets"],
-                [ticket(P, i, l) for i, l in enumerate(("VPN", "Printer", "M365", "Access"))],
-                lambda s: s.icon("headset", 164, 21, P["a1"], 4), TICKET_CSS)
+                "servicedesk", "#5CC4FF", "headset", "Ongoing practice", "Service Desk",
+                ["Regular practice on", "simulated support tickets"],
+                [ticket(i, l) for i, l in enumerate(("VPN", "Printer", "M365", "Access"))], css=TICKET_CSS)
         skill(P, f"skill-support-{t}.svg", "headset", "End-user support",
               ["Windows 10/11, printers, VPN", "PC hardware, remote support", "ping, tracert, nslookup"])
         skill(P, f"skill-identity-{t}.svg", "key", "Microsoft 365 & identity",

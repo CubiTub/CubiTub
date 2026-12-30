@@ -16,6 +16,7 @@ I practice solving the problems users actually run into, like VPN connections, p
 
 <p align="center">
   <a href="https://yehonatancv.netlify.app/projects/smartcore/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-smartcore-dark.svg"><img src="assets/project-smartcore-light.svg" alt="SmartCore: a 7-VM Windows Server 2025 lab built in Hyper-V. John Bryce final project, graded 98/100. 160 AD users, 26 build stages, 9 incidents fixed."></picture></a>
+  <a href="https://yehonatancv.netlify.app/projects/cedarlab/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-cedarlab-dark.svg"><img src="assets/project-cedarlab-light.svg" alt="CedarLab: a personal Microsoft 365 and helpdesk lab for a fictional 15-person company. 8 tickets solved in Jira, 15 staff synced to the cloud, 3 VMs, 25 seconds to close a test employee's account."></picture></a>
   <a href="https://yehonatancv.netlify.app/projects/servicedesk/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-servicedesk-dark.svg"><img src="assets/project-servicedesk-light.svg" alt="Service Desk simulation: regular practice on realistic simulated tickets for VPN, printers, Microsoft 365 and access."></picture></a>
 </p>
 
