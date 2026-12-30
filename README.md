@@ -34,10 +34,15 @@ I practice solving the problems users actually run into, like VPN connections, p
   <picture><source media="(prefers-color-scheme: dark)" srcset="assets/tool-claude-dark.svg"><img src="assets/tool-claude-light.svg" alt="Claude"></picture>
   <picture><source media="(prefers-color-scheme: dark)" srcset="assets/tool-codex-dark.svg"><img src="assets/tool-codex-light.svg" alt="Codex"></picture>
   <picture><source media="(prefers-color-scheme: dark)" srcset="assets/tool-gemini-dark.svg"><img src="assets/tool-gemini-light.svg" alt="Gemini"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/tool-copilot-dark.svg"><img src="assets/tool-copilot-light.svg" alt="Copilot"></picture>
   <picture><source media="(prefers-color-scheme: dark)" srcset="assets/tool-antigravity-dark.svg"><img src="assets/tool-antigravity-light.svg" alt="Antigravity"></picture>
   <picture><source media="(prefers-color-scheme: dark)" srcset="assets/tool-terraform-dark.svg"><img src="assets/tool-terraform-light.svg" alt="Terraform"></picture>
-  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/tool-aws-dark.svg"><img src="assets/tool-aws-light.svg" alt="AWS"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/tool-m365admin-dark.svg"><img src="assets/tool-m365admin-light.svg" alt="M365 admin center"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/tool-entra-dark.svg"><img src="assets/tool-entra-light.svg" alt="Entra ID"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/tool-intune-dark.svg"><img src="assets/tool-intune-light.svg" alt="Intune"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/tool-exchange-dark.svg"><img src="assets/tool-exchange-light.svg" alt="Exchange"></picture>
   <picture><source media="(prefers-color-scheme: dark)" srcset="assets/tool-azure-dark.svg"><img src="assets/tool-azure-light.svg" alt="Azure"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/tool-aws-dark.svg"><img src="assets/tool-aws-light.svg" alt="AWS"></picture>
 </p>
 
 <h3><picture><source media="(prefers-color-scheme: dark)" srcset="assets/heading-certs-dark.svg"><img src="assets/heading-certs-light.svg" alt="Certifications"></picture></h3>

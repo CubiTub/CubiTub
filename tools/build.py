@@ -505,6 +505,12 @@ def heading(P, name, icon, label):
     s.save(name)
 
 
+# Same tools, names and order as skills.tools on the portfolio site. Keys match logos.json.
+TOOLS = [("claude", "Claude"), ("codex", "Codex"), ("gemini", "Gemini"), ("copilot", "Copilot"),
+         ("antigravity", "Antigravity"), ("terraform", "Terraform"), ("m365admin", "M365 admin center"), ("entra", "Entra ID"),
+         ("intune", "Intune"), ("exchange", "Exchange"), ("azure", "Azure"), ("aws", "AWS")]
+
+
 def main():
     OUT.mkdir(exist_ok=True)
     for P, t in ((DAY, "light"), (NIGHT, "dark")):
@@ -531,8 +537,8 @@ def main():
         cert(P, f"cert-google-{t}.svg", ["Google IT Support", "Professional Certificate", "Coursera"])
         cert(P, f"cert-johnbryce-{t}.svg", ["Multi Cloud Infrastructure", "& AI Operations Expert", "John Bryce, 532 hours"])
         cert(P, f"cert-ccna-{t}.svg", ["Cisco CCNA 200-301", "Studying for the exam", "Planned for Q1 2027"], locked=True)
-        for label in ("Claude", "Codex", "Gemini", "Antigravity", "Terraform", "AWS", "Azure"):
-            tool(P, f"tool-{label.lower()}-{t}.svg", label, label.lower())
+        for logo, label in TOOLS:
+            tool(P, f"tool-{logo}-{t}.svg", label, logo)
         heading(P, f"heading-tools-{t}.svg", "wrench", "Tools I use")
         button(P, f"button-portfolio-{t}.svg", "globe", "Portfolio", primary=True)
         button(P, f"button-linkedin-{t}.svg", "in", "LinkedIn")

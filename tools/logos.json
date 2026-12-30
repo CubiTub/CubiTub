@@ -213,5 +213,172 @@
    ".aaaaa.....cccbbbbb.",
    "...................."
   ]
+ },
+ "intune": {
+  "colours": {
+   "a": "#9BF0FF",
+   "b": "#5FE3FF",
+   "c": "#33D6FF",
+   "d": "#22BDFF",
+   "e": "#1E9BFF",
+   "f": "#1163E6",
+   "g": "#0A49C4"
+  },
+  "rows": [
+   "..aaa...............",
+   "baaaaab.........f...",
+   "baaaaabb......fffff.",
+   "bbaaabbbb...ffffffff",
+   "bbbbbbbbbbdggfffffff",
+   "bbbbbbbbbbbcfggfffff",
+   "bbbbbbbbbbbbbfggggge",
+   "bddddcbbbbbbbbegggec",
+   "dddddddbbbbbbbbccccc",
+   "edddddddcbbccccccccc",
+   "eeddddddddcccccccccc",
+   "eeeedddddddccccccccc",
+   "efgggfddddddcccccccc",
+   "fggggggdddddddcccccd",
+   "ggggggggeddddddddddd",
+   "ffffgggggedddddddddd",
+   "ffffffgg...ddddddddd",
+   ".fffff......dddddddd",
+   "..............dddddd",
+   "...............dddd."
+  ]
+ },
+ "entra": {
+  "colours": {
+   "a": "#66DDFF",
+   "b": "#CBF8FF",
+   "c": "#9ABEC4",
+   "d": "#0294E4",
+   "e": "#0A4A94",
+   "f": "#225086"
+  },
+  "rows": [
+   "....................",
+   ".........ad.........",
+   "........aadd........",
+   ".......aaaddd.......",
+   "......aaaadddd......",
+   ".....aaaaaeeeee.....",
+   "....aaaaabceeeee....",
+   "....aaaaabcfeeee....",
+   "...aaaaabbccfeeee...",
+   "..aaaaabbbcccfeeee..",
+   ".aaaaabbbbccccfeeee.",
+   "aaaaaabbbbccccfeeeee",
+   "aaaaaaabbbcccfeeeeee",
+   ".aaaaaaaabcfeeeeeee.",
+   "..aaaaaaaaeeeeeeee..",
+   "....aaaaffeeeeee....",
+   "......ffffeeee......",
+   ".......fffeee.......",
+   ".........fe.........",
+   "...................."
+  ]
+ },
+ "m365admin": {
+  "colours": {
+   "a": "#6E6E6E",
+   "b": "#5C5C5C",
+   "c": "#BDBDBD",
+   "d": "#FFFFFF"
+  },
+  "rows": [
+   ".........aab........",
+   "....aaaaaaab........",
+   "aaaaaaaaaaab.cc.....",
+   "aaaaaaaaaaab.cc.....",
+   "aaaaaaaaaaabccc.....",
+   "aaaaaddaaaabcccc..c.",
+   "aaaaaddaaaabdcccccc.",
+   "aaaadaadaaabdddcccc.",
+   "aaaadaadaaabcdddcc..",
+   "aaaadaadaaabccddcc..",
+   "aaaddddddaabccddccc.",
+   "aaadaaaadaabcdddcccc",
+   "aaadaaaadaabdddccccc",
+   "aaadaaaadaabdcccc...",
+   "aaaaaaaaaaabcccc....",
+   "aaaaaaaaaaabccccc...",
+   "aaaaaaaaaaab..ccc...",
+   "aaaaaaaaaaab........",
+   "....aaaaaaab........",
+   ".........aab........"
+  ]
+ },
+ "exchange": {
+  "colours": {
+   "a": "#50D9FF",
+   "b": "#28A8EA",
+   "c": "#0078D4",
+   "d": "#0A5FA8",
+   "w": "#FFFFFF"
+  },
+  "rows": [
+   "....................",
+   "...aaaaaa....bbbbbbb",
+   "...aaaaaaa..bbbbbbbb",
+   "...aaaaaaaabbbbbbbbb",
+   "..bbbbbbbbabbbbbbbbb",
+   "cccccccccccdbbbbbbbb",
+   "cccccccccccdbbbbbbbb",
+   "cccwwwwccccdbbbbbbbb",
+   "cccwcccccccdbbbbbbb.",
+   "cccwwwcccccdbbbbbc..",
+   "cccwcccccccdccccccc.",
+   "cccwcccccccdcccccccc",
+   "cccwwwwccccdcccccccc",
+   "cccccccccccdcccccccc",
+   "cccccccccccdcccccccc",
+   "...dddddddddcccccccc",
+   "...bbbbbbb..cccccccc",
+   "...bbbbbb....ccccccc",
+   "....................",
+   "...................."
+  ]
+ },
+ "copilot": {
+  "colours": {
+   "a": "#22B4F5",
+   "b": "#118CE0",
+   "c": "#2A9FA0",
+   "d": "#6DB95A",
+   "e": "#C9C22B",
+   "f": "#FFC800",
+   "g": "#1238C8",
+   "h": "#2A62E0",
+   "i": "#A34BE8",
+   "j": "#D452C0",
+   "k": "#F0588C",
+   "l": "#FF7A6E",
+   "m": "#FFA05A",
+   "n": "#FF6A3C",
+   "o": "#E0423C"
+  },
+  "rows": [
+   "....................",
+   "....aaaaaaahgg......",
+   "...aaaabbbbgggg.....",
+   "..bbbbbbbbggghh.....",
+   "..bbbbbbbbgghhh.....",
+   ".bbbbccccbghhbbb....",
+   ".ccccccccc...jiiiii.",
+   ".cccccccc...jjiiiiii",
+   "ddddddddd...jjjjiiii",
+   "ddddddddd...jjjjjjjj",
+   "dddddeee...kkkjjjjjj",
+   "eeeeeeee...kkkkkjjjj",
+   "eeeeeeee...kkkkkkkk.",
+   ".ffffff...ollkkkkkk.",
+   "....mmmnnollllllkkk.",
+   ".....mnnnollllllll..",
+   ".....nnnonmmmlllll..",
+   "......nnommmmmmml...",
+   "......oonmmmmmmm....",
+   "...................."
+  ]
  }
 }
